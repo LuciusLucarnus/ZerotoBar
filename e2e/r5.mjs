@@ -35,8 +35,8 @@ const shot = async (name) => {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
   console.log('shot', name);
 };
-const text = async (id) => (await T(id).innerText()).replace(/\\s+/g, ' ').trim();
-const bodyText = async () => (await page.locator('body').innerText()).replace(/\\s+/g, ' ');
+const text = async (id) => (await T(id).innerText()).replace(/\s+/g, ' ').trim();
+const bodyText = async () => (await page.locator('body').innerText()).replace(/\s+/g, ' ');
 const toTop = async (id) => {
   await T(id).evaluate((el) => {
     for (const n of [el, ...el.querySelectorAll('*')]) if (n.scrollTop > 0) n.scrollTop = 0;
@@ -144,7 +144,7 @@ expect(fresh.version === 3 && fresh.streakPauses.length === 0 && fresh.streakRes
 expect(fresh.reminder.enabled === false && fresh.reminder.hour === 18 && fresh.reminder.minute === 0, 'reminder starts off at 18:00');
 expect((await T('today-card').count()) === 1, 'start screen opens with the today card');
 expect((await text('today-title')) === 'Ganzkörper ohne Geräte', 'without a plan the today card suggests the main session');
-expect(/^Geschätzte Dauer: ca\\. \\d+ Min\\.$/.test(await text('today-duration')), `today card shows an estimated duration (${await text('today-duration')})`);
+expect(/^Geschätzte Dauer: ca\. \d+ Min\.$/.test(await text('today-duration')), `today card shows an estimated duration (${await text('today-duration')})`);
 expect((await text('today-start')) === 'Starten' && (await T('today-start').count()) === 1, 'today card offers a start button');
 expect((await T('today-pause').count()) === 1 && (await T('today-pause-undo').count()) === 0, 'today card offers the pause mark');
 expect((await T('habit-card').count()) === 1, 'start screen shows the daily streak card');
@@ -199,7 +199,7 @@ expect((await text('today-title')) === 'Heute ist Ruhetag.', 'today card shows a
 expect((await text('today-rest-hint')).includes('Markiere den Ruhetag als Pause'), 'rest day explains the pause mark');
 const nextDate = addDaysISO(today, 1);
 expect((await text('today-next')) === `Weiter am ${WEEKDAYS_DE[restDay]}, ${shortDE(nextDate)} mit Ganzkörper ohne Geräte.`, 'rest day names the next session with its date');
-expect(/^Geschätzte Dauer: ca\\. \\d+ Min\\.$/.test(await text('today-duration')), 'rest day shows the estimated time of the next session');
+expect(/^Geschätzte Dauer: ca\. \d+ Min\.$/.test(await text('today-duration')), 'rest day shows the estimated time of the next session');
 expect((await T('today-start').count()) === 0 && (await T('today-pause').count()) === 1 && (await T('today-done').count()) === 0, 'rest day has no start button but a pause mark');
 expect((await text('streak-current')) === '0 Tage', 'the rest day is not counted before it is marked or a session is done');
 await audit('plan-rest-light');
@@ -448,12 +448,12 @@ await T('plan-screen').waitFor();
 st = await state();
 expect(st.version === 3, 'stored state keeps schema version 3 after reload');
 expect(st.sessions.length === 1 && st.reminder.enabled === false, 'final state keeps the session and the reminder off');
-console.log('\\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
+console.log('\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
 if (tapIssues.length) console.log('TAP TARGET ISSUES:', JSON.stringify(tapIssues, null, 1));
 if (overflowIssues.length) console.log('HORIZONTAL OVERFLOW:', JSON.stringify(overflowIssues, null, 1));
 console.log('console errors/warnings:', JSON.stringify(errors, null, 1));
 expect(errors.length === 0, 'console is free of errors and warnings');
 expect(tapIssues.length === 0, 'all visible tap targets are at least 48 px in both directions');
 expect(overflowIssues.length === 0, 'no horizontal overflow at 390 px at 100 % and 150 %');
-console.log(`\\nE2E R5 PASSED (${okCount} checks)`);
+console.log(`\nE2E R5 PASSED (${okCount} checks)`);
 await browser.close();
