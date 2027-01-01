@@ -38,8 +38,8 @@ const shot = async (name) => {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
   console.log('shot', name);
 };
-const text = async (id) => (await T(id).innerText()).replace(/\\s+/g, ' ').trim();
-const bodyText = async () => (await page.locator('body').innerText()).replace(/\\s+/g, ' ');
+const text = async (id) => (await T(id).innerText()).replace(/\s+/g, ' ').trim();
+const bodyText = async () => (await page.locator('body').innerText()).replace(/\s+/g, ' ');
 const toTop = async (id) => {
   await T(id).evaluate((el) => {
     for (const n of [el, ...el.querySelectorAll('*')]) if (n.scrollTop > 0) n.scrollTop = 0;
@@ -231,7 +231,7 @@ await page.waitForTimeout(250);
 const hist = await text('history-card');
 expect(hist.includes('Verlauf') && hist.includes('Kurze Einheit'), 'history lists the finished session with its name');
 expect(hist.includes('10 Sätze') && hist.includes('150 XP'), 'history row shows sets and XP');
-expect(/Sek\\.|Min\\./.test(hist), 'history row shows the duration');
+expect(/Sek\.|Min\./.test(hist), 'history row shows the duration');
 expect(hist.includes('Neue Rekorde:') && hist.includes('Kniebeuge 12 Wdh.'), 'history row lists new records');
 await audit('history');
 await shot('r2-16-history');
@@ -620,7 +620,7 @@ st = await state();
 expect(st.sessions.length === 0 && st.xp === 260, 'cleared history stays cleared after reload');
 
 // ---------- Summary ----------
-console.log('\\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
+console.log('\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
 if (tapIssues.length) console.log('TAP TARGET ISSUES:', JSON.stringify(tapIssues, null, 1));
 if (overflowIssues.length) console.log('HORIZONTAL OVERFLOW:', JSON.stringify(overflowIssues, null, 1));
 console.log('console errors/warnings:', JSON.stringify(errors, null, 1));
@@ -628,5 +628,5 @@ expect(existsSync(PHOTO_A) && existsSync(PHOTO_B) && existsSync(PHOTO_C), 'sampl
 expect(errors.length === 0, 'console is free of errors and warnings');
 expect(tapIssues.length === 0, 'all visible tap targets are at least 48 px in both directions');
 expect(overflowIssues.length === 0, 'no horizontal overflow at 390 px');
-console.log('\\nE2E R2 PASSED');
+console.log('\nE2E R2 PASSED');
 await browser.close();
