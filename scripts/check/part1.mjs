@@ -208,4 +208,5 @@ assert.deepEqual(newRecordsBySession([logC]).c, [
 ]);
 assert.equal(newRecordsBySession([]).a, undefined);
 
+
 export { progress, first, second, third, top, capped, steps, sessions, today, days, grid, profile, weighIns, shortWorkout, logA, logB, logC, sessionLogs, recs };
