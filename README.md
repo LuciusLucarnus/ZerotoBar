@@ -1,49 +1,38 @@
-# ZerotoBar
-A free calisthenics app that takes you from zero to pull-up, handstand and beyond. No subscription. If you start at a higher weight, a gentle prep phase comes first, then a step-by-step plan from easy to hard.
-
 # ZeroToBar
 
-Calisthenics from zero to bar. Free, calm, no subscription.
+Free calisthenics app: from complete beginner to advanced moves like planche, handstand and front lever. No subscription, no ads.
 
-Most calisthenics apps show you three free workouts and then ask for a monthly fee. ZeroToBar does the opposite. It starts where you really are, even if you cannot do a single push-up yet, and walks you step by step to pull-ups, handstands, planche and front lever.
-
-## Two phases
-
-**Phase 1: Prep.**
-
-Not every body can start with calisthenics on day one. If you carry extra weight, or very little, the app starts with a gentle phase to get you to a healthy starting point. That means easy variations that work at your weight, walking and simple habits, plus a weight goal you set yourself. If you are underweight, the same phase helps you gain slowly.
-
-**Phase 2: The plan.**
-
-Once you reach your goal, the real training starts. A step-by-step path from wall push-ups and incline rows to dips, pull-ups, the handstand, the muscle-up, the planche and the front lever. Every exercise has progressions, so you always know what comes next.
-
-## What it does
-
-- **Onboarding that respects your starting point.** Weight, height, goal and training days.
-- **Prep phase with weight goal.** Weekly weigh-in, gentle exercises, no pressure.
-- **Skill tree.** Each skill unlocks through clear steps: push, pull, legs, core, handstand, planche, front lever.
-- **Simple workouts.** Sets, reps and a rest timer. Train at home or in the park.
-- **Progress you can see.** Personal bests, unlocked steps and a weekly overview.
+## What makes it different
+- **Pre-phase first.** You set a weight goal. The app starts with gentle training that works at your current weight, plus weekly weigh-ins. Underweight users can set a gain goal instead.
+- **Then a step plan.** Level by level from the first push-up to the hard skills. Each exercise has progressions, so you always know what comes next.
+- **Real workouts.** Six ready-made sessions, each with a short purpose: full body, push and arms, pull and back, legs and core, skills for handstand, planche and front lever, and a short 12-minute session. Own routines take any exercise, rounds and rest time.
+- **A weekly plan.** Choose your training days, see the current week, which session is due and whether it is done. A missed day is only marked.
+- **Progress you can see.** XP and levels from training, personal records per exercise, a rest timer, your last numbers next to each set, a streak calendar, session history, body weight and progress photos that you can compare side by side.
 
 ## Principles
+- Free forever, everything offline on the device.
+- Calm design, light and dark, German and English, large tap targets.
+- Built with Expo and TypeScript.
 
-- Free. No subscription, no ads, no locked workouts.
-- Calm and simple. Big buttons, dark and light mode, German and English.
-- Safe pacing. No exercise that does not fit your current level.
-- Your data stays on your device. No account needed.
+## Run
+
+```sh
+npm install
+npm run web          # Expo dev server (web)
+npm run verify       # typecheck, lint, logic check, web export into dist/
+npm run serve        # serve dist/ on http://localhost:3000 (PORT to change)
+npm run e2e:r5       # click test of round 5 against a running server (needs Playwright)
+```
+
+Data stays in local storage on the device. To reset it, use "Alle Daten löschen" in the settings. The session history can be deleted on its own, photos are deleted one by one, both with a confirmation. A running session is stored in `zerotobar.session.v1` and resumes after a reload, including a running rest. Photos are stored as JPEG data URLs with a longest edge of 1080 px and quality 0.7. When all photos together reach 2 MB (the browser storage holds about 5 MB in total), the progress screen lists the oldest photos with buttons to delete them one by one or in bulk. The optional daily reminder is scheduled on the device with expo-notifications and is off by default. The web build sends nothing and shows a note.
 
 ## Status
+Round 1: web app with onboarding, pre-phase, 10-level step plan, ready-made full-body session with live timer, XP, records, streak calendar, routines, progress photos, German and English, light and dark, 100 % and 150 % text size.
 
-Early concept. The first version is in development.
+Round 2: six ready-made sessions with purpose and level range, weekly plan, session history with details and safe delete, own routines with drag reorder plus custom rounds and rest, device photo picker through expo-image-picker with web fallback, photo comparison, delete confirmations and a save-failure toast.
 
-## Roadmap
+Round 3: running sessions survive a reload in their own storage key (set, rest with the correct remaining time, start time), photos are larger (1080 px) but smaller in bytes and have a storage limit safety net with delete for the oldest photos, history pages of 20 entries with period and exercise filters plus a summary, and a personal bests screen with the best session by volume, the record date per exercise and a bar chart of the last 10 sessions per exercise. A new record shows up live during a session.
 
-- [ ] Onboarding and prep phase
-- [ ] Weigh-in and weight goal
-- [ ] Exercise library with progressions
-- [ ] Workout player with timer
-- [ ] Skill tree and unlocked steps
+Round 4: three guided programs over several weeks (Start von Null, 8 Wochen Grundkraft, Spider-Man-Physique) with fixed training days, current week and next day, pause, resume, end and a completion state. The start screen shows the running program and what is due today. Every exercise has ten levels with a clear criterion and what is still missing, and the level can be set manually. Three hold exercises (Wandsitz, Seitstütz, Superman-Halten) use a timer with start and pause; the held time counts as a set and appears in history and personal bests. Short muscle guides (chest, back, shoulders, arms, core, legs) link to the matching exercises. The storage schema is version 2; version 1 saves load without data loss.
 
-## Tech
-
-React Native (Expo) with TypeScript, web preview included. No backend needed.
+Round 5: daily habit. A day counts for the streak when a session is finished or the day is marked as a pause. The streak card shows the current and longest series and a band of the last 28 days, with a calm "Serie neu starten" when it ended. The start screen opens with today's task: the next due session with an estimated time and a start button, or the rest day with the next session. A weekly review page sums up the week with finished sessions, exercises with a level-up, the streak history as simple bars and one summary sentence. Settings hold an optional daily reminder (time, on or off, off by default) through expo-notifications; on the web a note explains that it applies only in the app on the device. Storage schema is version 3; version 1 and 2 saves load without data loss.
