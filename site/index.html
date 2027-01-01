@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroToBar: Calisthenics von null an, zu Hause</title>
+  <meta name="description" content="ZeroToBar ist eine Calisthenics-App für zu Hause. Vom ersten Liegestütz bis zu Handstand, Muscle-up, Front Lever und Planche. Ohne Geräte, ohne Abo. In Entwicklung.">
+  <meta name="theme-color" content="#0E110F">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="ZeroToBar">
+  <meta property="og:title" content="ZeroToBar: Calisthenics von null an, zu Hause">
+  <meta property="og:description" content="Vom ersten Liegestütz bis zu Handstand, Muscle-up, Front Lever und Planche. Ohne Geräte, Kern kostenlos, ohne Abo. In Entwicklung.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroToBar: Vom ersten Liegestütz zum Muscle-up. Calisthenics für zu Hause, ohne Geräte.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/shots/hero-plan.png" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a class="brand" href="#top" aria-label="ZeroToBar, zum Seitenanfang">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="5" y="18" width="2.6" height="6" rx="1.3" fill="currentColor"/>
+          <rect x="10" y="15" width="2.6" height="9" rx="1.3" fill="currentColor"/>
+          <rect x="15" y="12" width="2.6" height="12" rx="1.3" fill="currentColor"/>
+          <rect x="20" y="9" width="2.6" height="15" rx="1.3" fill="currentColor"/>
+          <rect x="25" y="6" width="2.6" height="18" rx="1.3" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">ZeroToBar</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="#weg">Der Weg</a>
+        <a href="#training">Training</a>
+        <a href="#fortschritt">Fortschritt</a>
+        <a href="#programme">Programme</a>
+        <a href="#preis">Preis</a>
+      </nav>
+      <span class="status-pill">In Entwicklung</span>
+      <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="menu">Menü <span class="menu-bars" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Calisthenics für zu Hause</p>
+          <h1 id="hero-title">Vom ersten Liegestütz <span>zum Muscle-up.</span></h1>
+          <p class="hero-lead">ZeroToBar führt dich ohne Geräte durch zehn Stufen. Bis zu Handstand, Front Lever und Planche. Der Kern ist kostenlos, ohne Abo.</p>
+          <div class="hero-actions">
+            <a class="button button--solid" href="#weg">So funktioniert die App</a>
+            <a class="button button--ghost" href="#preis">Preis ansehen</a>
+          </div>
+          <p class="hero-note">In Entwicklung. Noch nicht im App Store oder Play Store.</p>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="glow" aria-hidden="true"></div>
+          <button class="shot-button shot-button--hero" type="button" data-full="assets/shots/hero-plan.png" data-caption="Stufenplan mit Tagesaufgabe und Serie." aria-label="Screenshot groß öffnen: Stufenplan mit Tagesaufgabe und Serie">
+            <img src="assets/shots/hero-plan.png" width="780" height="1688" alt="ZeroToBar im dunklen Design: Stufenplan mit der heutigen Aufgabe Ganzkörper ohne Geräte, einem Startknopf und der Serie von 4 Tagen." fetchpriority="high" decoding="async">
+          </button>
+          <figcaption>Stufenplan mit Tagesaufgabe und Serie.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="ZeroToBar in Zahlen">
+      <div class="shell facts-grid">
+        <div class="fact"><p class="fact-value">10</p><p class="fact-label">Stufen im Plan</p></div>
+        <div class="fact"><p class="fact-value">6</p><p class="fact-label">fertige Einheiten</p></div>
+        <div class="fact"><p class="fact-value">3</p><p class="fact-label">Programme über mehrere Wochen</p></div>
+        <div class="fact"><p class="fact-value">0 €</p><p class="fact-label">Kern, ohne Abo</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="weg" aria-labelledby="weg-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Der Weg</p>
+          <h2 id="weg-title">Erst die Vorstufe. Dann zehn Stufen.</h2>
+          <p class="section-lead">Wenn du Gewicht auf- oder abbauen willst, beginnt ZeroToBar mit einer Vorstufe. Du übst leichte Varianten wie Wand-Liegestütz und Gehen. Danach startet der Stufenplan.</p>
+        </div>
+
+        <div class="split">
+          <div class="split-copy">
+            <p class="kicker kicker--pre">Vorstufe</p>
+            <h3>Sanfter Einstieg mit Gewichtsziel.</h3>
+            <p>Du setzt ein Gewichtsziel. Die App begleitet dich mit wöchentlichen Wiegungen und sechs leichten Übungen: Wand-Liegestütz, Knie-Liegestütz, Stuhl-Dip, schräges Rudern, Gehen und passives Hängen.</p>
+            <ul class="check-list">
+              <li>Gewichtsziel: abnehmen, zunehmen oder Gewicht halten.</li>
+              <li>Wöchentliche Wiegung mit Verlauf und Zielgewicht.</li>
+              <li>Leichte Übungen für den Start.</li>
+            </ul>
+            <aside class="note note--pre" aria-label="Hinweis zur Vorstufe">
+              <strong>Für wen die Vorstufe gedacht ist.</strong>
+              Sie richtet sich an Menschen, die erst Gewicht aufbauen oder abbauen wollen. ZeroToBar ersetzt keinen Arzt. Bei Schmerzen, Verletzungen oder Vorerkrankungen frage vor dem Training eine Ärztin oder einen Arzt.
+            </aside>
+          </div>
+          <figure class="split-figure">
+            <button class="shot-button" type="button" data-full="assets/shots/prephase.png" data-caption="Vorstufe mit Gewichtsziel, wöchentlicher Wiegung und Startübungen." aria-label="Screenshot groß öffnen: Vorstufe mit Gewichtsziel und Wiegung">
+              <img src="assets/shots/prephase.png" width="780" height="1688" alt="Vorstufe in ZeroToBar: aktuelles Gewicht 82,6 kg, Ziel 80 kg, wöchentliche Wiegung mit Verlauf und die Startübungen Wand-Liegestütz, Knie-Liegestütz, Stuhl-Dip und schräges Rudern." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Vorstufe mit Gewichtsziel, Wiegung und Startübungen.</figcaption>
+          </figure>
+        </div>
+
+        <div class="split split--reverse">
+          <div class="split-copy">
+            <p class="kicker">Stufenplan</p>
+            <h3>Zehn Stufen bis zu den großen Skills.</h3>
+            <p>Jede Stufe nennt eine Übung, ihre Steigerungen und die Regel, wann du weitergehst. Eine neue Stufe öffnet sich nach drei abgeschlossenen Einheiten. Deine Stufe pro Übung kannst du auch selbst setzen.</p>
+            <ol class="level-list" aria-label="Die zehn Stufen des Plans">
+              <li><span class="level-num">1</span>Erster Liegestütz</li>
+              <li><span class="level-num">2</span>Hängen und Rudern</li>
+              <li><span class="level-num">3</span>Rumpf</li>
+              <li><span class="level-num">4</span>Beine</li>
+              <li><span class="level-num">5</span>Erster Klimmzug</li>
+              <li><span class="level-num">6</span>Dips und Pike</li>
+              <li><span class="level-num">7</span>Handstand</li>
+              <li><span class="level-num">8</span>Front Lever</li>
+              <li><span class="level-num">9</span>Planche</li>
+              <li><span class="level-num">10</span>Meisterschaft</li>
+            </ol>
+          </div>
+          <figure class="split-figure">
+            <button class="shot-button" type="button" data-full="assets/shots/plan-levels.png" data-caption="Stufenplan: aktuelle Stufe, Steigerungen und alle zehn Stufen." aria-label="Screenshot groß öffnen: Stufenplan mit Steigerungen und allen zehn Stufen">
+              <img src="assets/shots/plan-levels.png" width="780" height="1688" alt="Stufenplan in ZeroToBar: Stufe 5 von 10, Erster Klimmzug, mit den Steigerungen aktives Hängen, negative Klimmzüge und Klimmzug. Darunter die Liste aller Stufen." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Stufenplan: aktuelle Stufe, Steigerungen und alle zehn Stufen.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="training" aria-labelledby="training-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Training</p>
+          <h2 id="training-title">Das Tages-Workout.</h2>
+          <p class="section-lead">Die App zeigt jeden Tag, was dran ist. Ohne aktiven Plan startet das Tages-Workout direkt.</p>
+        </div>
+
+        <div class="split">
+          <div class="split-copy">
+            <div class="workout-card">
+              <div class="pill-row" aria-label="Eckdaten der Einheit">
+                <span class="pill pill--accent">7 Übungen</span>
+                <span class="pill pill--accent">3 Runden</span>
+                <span class="pill pill--accent">etwa 25 Minuten</span>
+                <span class="pill">ohne Geräte</span>
+              </div>
+              <h3>Ganzkörper ohne Geräte</h3>
+              <p>Drücken, Ziehen, Beine und Rumpf in einer Einheit. 30 Sekunden Pause zwischen den Sätzen. Du kannst Übungen leichter machen: Knie aufsetzen oder an der Wand abstützen.</p>
+              <ul class="exercise-tags" aria-label="Übungen im Tages-Workout">
+                <li>Liegestütz</li>
+                <li>Kniebeuge</li>
+                <li>Schräges Rudern</li>
+                <li>Unterarmstütz</li>
+                <li>Ausfallschritt</li>
+                <li>Gesäßbrücke</li>
+                <li>Beinheben</li>
+              </ul>
+            </div>
+            <p>Dazu kommen fünf weitere Einheiten: Drücken und Arme, Ziehen und Rücken, Beine und Core, Skills und eine kurze Einheit in etwa 12 Minuten. Eigene Routinen stellst du dir aus der Übungsbibliothek zusammen, mit eigenen Runden und Pausen.</p>
+          </div>
+          <figure class="split-figure">
+            <button class="shot-button" type="button" data-full="assets/shots/session.png" data-caption="Einheit läuft: Satz, Wiederholungen, letzte Werte und Bestleistung." aria-label="Screenshot groß öffnen: laufende Einheit mit Liegestütz">
+              <img src="assets/shots/session.png" width="780" height="1688" alt="Laufende Einheit in ZeroToBar: Liegestütz, Satz 1 von 3, 8 Wiederholungen, letzte Werte 8, 8, 7, Bestleistung 12 und der Knopf Satz erledigt." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Einheit läuft: Satz, Wiederholungen, letzte Werte und Bestleistung.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fortschritt" aria-labelledby="fortschritt-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Fortschritt</p>
+          <h2 id="fortschritt-title">XP, Level und Bestleistungen.</h2>
+          <p class="section-lead">Jede abgeschlossene Einheit bringt XP. Die App speichert deine Bestwerte pro Übung und meldet neue Rekorde direkt im Training.</p>
+        </div>
+
+        <div class="split split--reverse">
+          <div class="split-copy">
+            <ul class="check-list check-list--roomy">
+              <li><strong>XP und Level.</strong> 10 XP pro Satz und 50 XP pro Einheit. Der Fortschritt zeigt Level, Gesamt-XP und den Abstand bis zum nächsten Level.</li>
+              <li><strong>Bestleistungen pro Übung.</strong> Mit Datum, Verlauf und einem Balkendiagramm der letzten Einheiten.</li>
+              <li><strong>Neue Rekorde live.</strong> Übertriffst du deinen Bestwert in einem Satz, zeigt die Einheit das sofort an.</li>
+              <li><strong>Verlauf mit Filtern.</strong> Nach Zeitraum und Übung, mit Dauer, Sätzen und XP. Einzelne Einheiten lassen sich mit Bestätigung löschen.</li>
+            </ul>
+          </div>
+          <figure class="split-figure">
+            <button class="shot-button" type="button" data-full="assets/shots/progress.png" data-caption="Fortschritt mit XP-Level, Serie und Verlauf." aria-label="Screenshot groß öffnen: Fortschritt mit XP-Level">
+              <img src="assets/shots/progress.png" width="780" height="1688" alt="Fortschrittsseite in ZeroToBar: XP-Level 16, 3.120 XP, Serie von 4 Tagen, ein Band der letzten 28 Tage und der Verlauf." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Fortschritt mit XP-Level, Serie und Verlauf.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="serie" aria-labelledby="serie-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Serie</p>
+          <h2 id="serie-title">Serie und Wochenübersicht.</h2>
+          <p class="section-lead">Die App hilft dir, dranzubleiben, ohne dich zu bestrafen. Ein Tag zählt, wenn du eine Einheit abschließt oder ihn als Pause markierst.</p>
+        </div>
+
+        <div class="split">
+          <div class="split-copy">
+            <ul class="check-list check-list--roomy">
+              <li><strong>Heutige Aufgabe.</strong> Die nächste Einheit mit geschätzter Dauer und Startknopf. An Ruhetagen zeigt die App, wann die nächste Einheit dran ist.</li>
+              <li><strong>Serie.</strong> Aktuelle und längste Serie, dazu ein Band der letzten 28 Tage. Ist die Serie beendet, kannst du sie ruhig neu starten.</li>
+              <li><strong>Wochenplan.</strong> Wähle deine Trainingstage. Ein verpasster Tag wird nur markiert, nicht bestraft.</li>
+              <li><strong>Wochenrückschau.</strong> Erledigte Einheiten, Stufenaufstiege und die Serie als einfache Balken.</li>
+              <li><strong>Tägliche Erinnerung.</strong> Optional und standardmäßig aus. In der App auf dem Gerät geplant; im Browser wird nichts gesendet.</li>
+            </ul>
+          </div>
+          <figure class="split-figure">
+            <button class="shot-button" type="button" data-full="assets/shots/review.png" data-caption="Wochenrückschau mit Zusammenfassung, erledigten Einheiten, Stufenaufstiegen und Serie." aria-label="Screenshot groß öffnen: Wochenrückschau">
+              <img src="assets/shots/review.png" width="780" height="1688" alt="Wochenrückschau in ZeroToBar: Diese Woche zwei von zwei geplanten Einheiten, die erledigten Einheiten mit Dauer, Sätzen und XP, Stufenaufstiege und die Serie von 4 Tagen." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Wochenrückschau mit Einheiten, Stufenaufstiegen und Serie.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="programme" aria-labelledby="programme-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Programme</p>
+          <h2 id="programme-title">Mehrwochen-Programme.</h2>
+          <p class="section-lead">Feste Pläne über mehrere Wochen. Die App sagt dir, welche Einheit heute dran ist. Du kannst pausieren, fortsetzen oder neu starten.</p>
+        </div>
+
+        <div class="split split--reverse">
+          <div class="split-copy">
+            <div class="program-list">
+              <article class="program-card">
+                <p class="program-goal">Einstieg</p>
+                <h3>Start von Null</h3>
+                <p class="program-meta">4 Wochen &middot; 3 Einheiten pro Woche</p>
+                <p>Sanfte Übungen, kurze Runden und viel Gehen. Für den Einstieg mit hohem Körpergewicht.</p>
+              </article>
+              <article class="program-card">
+                <p class="program-goal">Kraft aufbauen</p>
+                <h3>8 Wochen Grundkraft</h3>
+                <p class="program-meta">8 Wochen &middot; 3 Einheiten pro Woche</p>
+                <p>Drei feste Einheiten pro Woche. Die Übungen werden alle zwei Wochen schwerer.</p>
+              </article>
+              <article class="program-card">
+                <p class="program-goal">Fortgeschritten</p>
+                <h3>Spider-Man-Physique</h3>
+                <p class="program-meta">8 Wochen &middot; 4 Einheiten pro Woche</p>
+                <p>Vier Einheiten pro Woche mit viel Ziehen und Rumpf. Für Fortgeschrittene.</p>
+              </article>
+            </div>
+          </div>
+          <figure class="split-figure">
+            <button class="shot-button" type="button" data-full="assets/shots/programs.png" data-caption="Programme mit festen Wochen und Trainingstagen." aria-label="Screenshot groß öffnen: Programme">
+              <img src="assets/shots/programs.png" width="780" height="1688" alt="Programmseite in ZeroToBar: Start von Null mit 4 Wochen und 3 Einheiten pro Woche, 8 Wochen Grundkraft mit 3 Einheiten pro Woche und festen Trainingstagen." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Programme mit festen Wochen und Trainingstagen.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="preis" aria-labelledby="preis-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Preis</p>
+          <h2 id="preis-title">Kern kostenlos. Kein Abo.</h2>
+          <p class="section-lead">ZeroToBar kostet nichts. Es gibt keine Werbung, kein Konto und keine Cloud.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card price-card--main">
+            <p class="price-value">0 €</p>
+            <p class="price-sub">für den ganzen Kern</p>
+            <ul class="check-list">
+              <li>Vorstufe und Stufenplan mit zehn Stufen</li>
+              <li>Sechs fertige Einheiten und eigene Routinen</li>
+              <li>Drei Mehrwochen-Programme</li>
+              <li>XP, Level, Bestleistungen, Serie und Wochenrückschau</li>
+              <li>Gewichtsverlauf und Fortschrittsfotos, nur auf deinem Gerät</li>
+              <li>Deutsch und Englisch, hell und dunkel, Textgröße 100 % oder 150 %</li>
+            </ul>
+            <p class="price-foot">Kein Abo. Keine versteckten Kosten. Keine Werbung.</p>
+          </article>
+          <article class="price-card">
+            <p class="kicker">Einmalige Upgrades</p>
+            <h3>Fortgeschrittenen-Pakete und Form-Check</h3>
+            <p>Geplant ist ein einmaliger Kauf für Fortgeschrittenen-Pakete und einen Form-Check. In dieser Version ist beides noch nicht enthalten und nicht kaufbar. Wenn es kommt, bleibt der Kern kostenlos.</p>
+            <p class="price-foot">Alle Daten bleiben auf dem Gerät. Es gibt kein Konto und keine Cloud.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--honest" id="ehrlich" aria-labelledby="ehrlich-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Ehrlich gesagt</p>
+          <h2 id="ehrlich-title">Was die App nicht verspricht.</h2>
+        </div>
+        <ul class="honest-grid">
+          <li><strong>Keine Gesundheitsversprechen.</strong> Die App verspricht keine Ergebnisse. Was du erreichst, hängt von deinem Training, Schlaf und deiner Ernährung ab.</li>
+          <li><strong>Kein Ersatz für Medizin.</strong> Bei Schmerzen, Verletzungen oder Vorerkrankungen sprich mit einer Ärztin oder einem Arzt.</li>
+          <li><strong>Keine erfundenen Bewertungen.</strong> Hier stehen keine Testimonials, keine Erfolgsgeschichten und keine Downloadzahlen.</li>
+          <li><strong>Noch nicht im Store.</strong> Die App ist in Entwicklung. Deshalb gibt es hier keinen Downloadknopf, der ins Leere führt.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#top" aria-label="ZeroToBar, zum Seitenanfang">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="5" y="18" width="2.6" height="6" rx="1.3" fill="currentColor"/>
+            <rect x="10" y="15" width="2.6" height="9" rx="1.3" fill="currentColor"/>
+            <rect x="15" y="12" width="2.6" height="12" rx="1.3" fill="currentColor"/>
+            <rect x="20" y="9" width="2.6" height="15" rx="1.3" fill="currentColor"/>
+            <rect x="25" y="6" width="2.6" height="18" rx="1.3" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">ZeroToBar</span>
+        </a>
+        <p class="footer-lines"><span>Keine Werbung.</span><span>Kein Konto.</span><span>Keine Cloud.</span></p>
+      </div>
+      <div class="footer-actions">
+        <a href="#weg">Der Weg</a>
+        <a href="#training">Training</a>
+        <a href="#fortschritt">Fortschritt</a>
+        <a href="#serie">Serie</a>
+        <a href="#programme">Programme</a>
+        <a href="#preis">Preis</a>
+        <a href="https://github.com/LuciusLucarnus/ZerotoBar" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="footer-meta">In Entwicklung &middot; noch nicht im App Store oder Play Store &middot; Kern kostenlos, ohne Abo</p>
+    </div>
+  </footer>
+
+  <dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <span class="brand">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="5" y="18" width="2.6" height="6" rx="1.3" fill="currentColor"/>
+          <rect x="10" y="15" width="2.6" height="9" rx="1.3" fill="currentColor"/>
+          <rect x="15" y="12" width="2.6" height="12" rx="1.3" fill="currentColor"/>
+          <rect x="20" y="9" width="2.6" height="15" rx="1.3" fill="currentColor"/>
+          <rect x="25" y="6" width="2.6" height="18" rx="1.3" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">ZeroToBar</span>
+      </span>
+      <button class="menu-close" type="button" data-menu-close>Schließen</button>
+    </div>
+    <h2 class="visually-hidden" id="menu-title">Menü</h2>
+    <nav class="menu-nav" aria-label="Mobiles Menü">
+      <a href="#weg">Der Weg</a>
+      <a href="#training">Training</a>
+      <a href="#fortschritt">Fortschritt</a>
+      <a href="#serie">Serie</a>
+      <a href="#programme">Programme</a>
+      <a href="#preis">Preis</a>
+    </nav>
+    <p class="menu-foot">In Entwicklung &middot; noch nicht im Store</p>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" data-lightbox-close>Schließen</button>
+      <img id="lightbox-img" src="assets/shots/hero-plan.png" width="780" height="1688" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
