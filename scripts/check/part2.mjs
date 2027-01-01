@@ -143,6 +143,20 @@ assert.equal(bestVolumeSession([{ ...pbLogs[0], entries: [] }, { ...pbLogs[1], e
 assert.equal(dataUrlBytes('data:image/jpeg;base64,QUJD'), 3);
 assert.equal(dataUrlBytes('data:image/jpeg;base64,QQ=='), 1);
 assert.equal(dataUrlBytes('no-comma'), 0);
+assert.equal(PHOTO_LIMIT_BYTES, 2 * 1024 * 1024);
+const bigUrl = (bytes) => `data:image/jpeg;base64,${'A'.repeat(Math.ceil((bytes * 4) / 3))}`;
+const photoSet = [{ dataUrl: bigUrl(600) }, { dataUrl: bigUrl(600) }, { dataUrl: bigUrl(600) }];
+assert.equal(photosBytes(photoSet), 1800);
+assert.equal(overflowPhotoCount(photoSet, 2000), 0, 'photos under the limit need no removal');
+assert.equal(overflowPhotoCount(photoSet, 1800), 1, 'at the limit the oldest photo goes');
+assert.equal(overflowPhotoCount(photoSet, 1000), 2);
+assert.equal(overflowPhotoCount(photoSet, 500), 3);
+assert.equal(overflowPhotoCount([], 1000), 0);
+assert.equal(formatBytes(512, 'de'), '512 B');
+assert.equal(formatBytes(1536, 'de'), '1,5 KB');
+assert.equal(formatBytes(1536, 'en'), '1.5 KB');
+assert.equal(formatBytes(2 * 1024 * 1024, 'de'), '2 MB');
+assert.equal(formatBytes(2.25 * 1024 * 1024, 'en'), '2.3 MB');
 
 
 export { progress, first, second, third, top, capped, steps, sessions, today, days, grid, profile, weighIns, shortWorkout, logA, logB, logC, sessionLogs, recs, built, steps6, rotation, plan3, monday20, mondayWithSession, wednesday, withMonday, routineForRun, now, runRaw, restored, unnamed, filterLogs, today3, sumAll, many, manyFiltered, pbLogs, eleven, elevenHistory, bigUrl, photoSet };
