@@ -35,8 +35,8 @@ const shot = async (name) => {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
   console.log('shot', name);
 };
-const text = async (id) => (await T(id).innerText()).replace(/\\s+/g, ' ').trim();
-const bodyText = async () => (await page.locator('body').innerText()).replace(/\\s+/g, ' ');
+const text = async (id) => (await T(id).innerText()).replace(/\s+/g, ' ').trim();
+const bodyText = async () => (await page.locator('body').innerText()).replace(/\s+/g, ' ');
 const toTop = async (id) => {
   await T(id).evaluate((el) => {
     for (const n of [el, ...el.querySelectorAll('*')]) if (n.scrollTop > 0) n.scrollTop = 0;
@@ -758,12 +758,12 @@ expect(st.exerciseLevels.pushup === 3, 'manual level survives the reload');
 expect(st.program === null, 'no program is running after it was ended');
 expect(st.sessions.length >= 5, `all sessions are kept (${st.sessions.length})`);
 expect(st.sessions.some((s) => s.entries.some((e) => e.exerciseId === 'wall-sit')), 'hold sessions are kept in the history');
-console.log('\\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
+console.log('\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
 if (tapIssues.length) console.log('TAP TARGET ISSUES:', JSON.stringify(tapIssues, null, 1));
 if (overflowIssues.length) console.log('HORIZONTAL OVERFLOW:', JSON.stringify(overflowIssues, null, 1));
 console.log('console errors/warnings:', JSON.stringify(errors, null, 1));
 expect(errors.length === 0, 'console is free of errors and warnings');
 expect(tapIssues.length === 0, 'all visible tap targets are at least 48 px in both directions');
 expect(overflowIssues.length === 0, 'no horizontal overflow at 390 px at 100 % and 150 %');
-console.log(`\\nE2E R4 PASSED (${okCount} checks)`);
+console.log(`\nE2E R4 PASSED (${okCount} checks)`);
 await browser.close();
