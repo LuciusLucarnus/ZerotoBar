@@ -37,8 +37,8 @@ const shot = async (name) => {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
   console.log('shot', name);
 };
-const text = async (id) => (await T(id).innerText()).replace(/\\s+/g, ' ').trim();
-const bodyText = async () => (await page.locator('body').innerText()).replace(/\\s+/g, ' ');
+const text = async (id) => (await T(id).innerText()).replace(/\s+/g, ' ').trim();
+const bodyText = async () => (await page.locator('body').innerText()).replace(/\s+/g, ' ');
 const toTop = async (id) => {
   await T(id).evaluate((el) => {
     for (const n of [el, ...el.querySelectorAll('*')]) if (n.scrollTop > 0) n.scrollTop = 0;
@@ -682,7 +682,7 @@ st = await state();
 expect((await running()) === null, 'no running session after the reload');
 expect(st.sessions.length === 28 && st.photos.length === stats.count && stats.count > 0, 'history and remaining photos survive the reload');
 expect(st.photos.every((p) => p.dataUrl.startsWith('data:image/jpeg')), 'all stored photos are JPEG data URLs');
-console.log('\\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
+console.log('\nlocalStorage keys:', await page.evaluate(() => Object.keys(localStorage)));
 if (tapIssues.length) console.log('TAP TARGET ISSUES:', JSON.stringify(tapIssues, null, 1));
 if (overflowIssues.length) console.log('HORIZONTAL OVERFLOW:', JSON.stringify(overflowIssues, null, 1));
 console.log('console errors/warnings:', JSON.stringify(errors, null, 1));
@@ -690,5 +690,5 @@ expect(existsSync(NOISE_PHOTO) && existsSync(GRAD_PHOTO), 'sample photos exist')
 expect(errors.length === 0, 'console is free of errors and warnings');
 expect(tapIssues.length === 0, 'all visible tap targets are at least 48 px in both directions');
 expect(overflowIssues.length === 0, 'no horizontal overflow at 390 px');
-console.log('\\nE2E R3 PASSED');
+console.log('\nE2E R3 PASSED');
 await browser.close();
