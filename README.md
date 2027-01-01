@@ -24,6 +24,8 @@ npm run serve        # serve dist/ on http://localhost:3000 (PORT to change)
 npm run e2e:r5       # click test of round 5 against a running server (needs Playwright)
 ```
 
+`package-lock.json` is not in the repository. `npm install` creates it.
+
 Data stays in local storage on the device. To reset it, use "Alle Daten löschen" in the settings. The session history can be deleted on its own, photos are deleted one by one, both with a confirmation. A running session is stored in `zerotobar.session.v1` and resumes after a reload, including a running rest. Photos are stored as JPEG data URLs with a longest edge of 1080 px and quality 0.7. When all photos together reach 2 MB (the browser storage holds about 5 MB in total), the progress screen lists the oldest photos with buttons to delete them one by one or in bulk. The optional daily reminder is scheduled on the device with expo-notifications and is off by default. The web build sends nothing and shows a note.
 
 ## Status
