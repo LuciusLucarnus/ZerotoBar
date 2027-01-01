@@ -1,0 +1,81 @@
+name: Fetch landing page assets from preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          base="https://zerotobar-landing-u5n7no-preview.freebuff.site/assets"
+          files=(
+            "fonts/inter-400.woff2 23184 08cda4409b33df8ec06d085f3fba5631df7721043a255907dfbd26de967c59e2"
+            "fonts/inter-500.woff2 23924 d7e8778c4f1ea16acf0f62abee75800334b2e7aaffbc0f0a4f8110ecbf8dbf9f"
+            "fonts/inter-600.woff2 24036 feee3c632557d09f868113a4f8bad0c06255e6c9d0fd9294e8e07635f0d891c6"
+            "fonts/inter-700.woff2 24052 52af81b8b4b053f3d412158c5d72ea148a654d3963d44196546112f074c92840"
+            "fonts/inter-800.woff2 24092 db87ce3ef241942c537547004168af9aa47f7cd5a02b85c2bba812a760e607cd"
+            "og.png 174393 4e12b44f6d71ba5e5c025506904dd29514dde4f5c136fc2ddb92d65156365c5f"
+            "shots/hero-plan.png 90993 d32da01b89ebea54d1f0f7b7451f74049ea8ded41096dc3364a9a6faca7677b3"
+            "shots/plan-levels.png 101745 15d92fed49b86f0d3d888c354f85de25d4bee45b27c9b10ba2560d0e24db7784"
+            "shots/prephase.png 109064 9c5589161c95185dc31beef885b9f68c32b1469498ef202c7f9769ad5d185d57"
+            "shots/programs.png 123134 dd9c754f343919a2ee1c1d9a1739dfdd91b710b3253ee96e6a9d6805e2c9dee4"
+            "shots/progress.png 84047 6a00a49fcaa31c8f8cf95088c4f19e06c4bec7d33275123243d78485bf6aead5"
+            "shots/review.png 115693 0517ea40a131e8642b8162efd5159a62ec38381338c5cf7e4d868a02d57d70c3"
+            "shots/session.png 63787 cd4b3ca7b372be6953dfe413451ed57072a150e44887089494ca88045266710f"
+          )
+          for entry in "${files[@]}"; do
+            read -r rel size sha <<< "$entry"
+            dest="site/assets/$rel"
+            mkdir -p "$(dirname "$dest")"
+            curl -fsSL --retry 3 --retry-delay 2 -o "$dest" "$base/$rel"
+            actual_size=$(wc -c < "$dest")
+            if [ "$actual_size" -eq 0 ]; then
+              echo "::error file=$dest::empty file"
+              exit 1
+            fi
+            case "$rel" in
+              *.png)
+                sig=$(od -An -tx1 -N8 "$dest" | tr -d ' \n')
+                if [ "$sig" != "89504e470d0a1a0a" ]; then
+                  echo "::error file=$dest::bad PNG signature: $sig"
+                  exit 1
+                fi
+                ;;
+              *.woff2)
+                sig=$(head -c 4 "$dest")
+                if [ "$sig" != "wOF2" ]; then
+                  echo "::error file=$dest::bad woff2 signature: $sig"
+                  exit 1
+                fi
+                ;;
+            esac
+            actual_sha=$(sha256sum "$dest" | cut -d' ' -f1)
+            if [ "$actual_size" -ne "$size" ] || [ "$actual_sha" != "$sha" ]; then
+              echo "::error file=$dest::mismatch size=$actual_size expected=$size sha256=$actual_sha expected=$sha"
+              exit 1
+            fi
+            echo "OK $rel $actual_size $actual_sha"
+          done
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add site/assets
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "site: add landing assets"
+          git push origin HEAD:main
